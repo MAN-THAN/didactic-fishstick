@@ -1,3 +1,7 @@
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from fastapi import FastAPI
 from app.routers import ai_routes, task_routes, auth_routes, user_routes
 from app.database import engine, Base
@@ -7,13 +11,12 @@ from app.models.refresh_token_model import RefreshToken
 # cors middleware
 from fastapi.middleware.cors import CORSMiddleware
 
-
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=['https://react-frontend-j4deagwdk-manthan-3aa7.vercel.app'],
+    allow_origins=['http://localhost:5173'],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

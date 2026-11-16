@@ -23,6 +23,12 @@ class Settings(BaseSettings):
 
    GOOGLE_GENAI_API_KEY: str
 
+   LANGSMITH_API_KEY: str
+
+   LANGSMITH_TRACING: bool
+
+   LANGSMITH_PROJECT: str
+
    model_config = SettingsConfigDict(env_file=".env")
 
 settings = Settings()

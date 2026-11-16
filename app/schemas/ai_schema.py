@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field
+from uuid import UUID
 
 class DashboardAiResponse(BaseModel):
     summary: str
@@ -20,3 +21,4 @@ class AIChatRequest(BaseModel):
         max_length=5000,
         description="Message sent to the AI task assistant.",
     )
+    conversation_id: UUID | None = None
