@@ -24,7 +24,9 @@ class User(Base):
     email: Mapped[str] = mapped_column(
         String(255),
         unique=True,
-        nullable=False
+        nullable=False,
+        index=True
+
     )
 
     created_at: Mapped[datetime] = mapped_column(
