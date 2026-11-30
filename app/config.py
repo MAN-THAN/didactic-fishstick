@@ -29,6 +29,17 @@ class Settings(BaseSettings):
 
    LANGSMITH_PROJECT: str
 
+   OTEL_SERVICE_NAME: str = "ai-task-manager"
+
+   OTEL_EXPORTER_OTLP_ENDPOINT: str | None = None
+
+   OTEL_EXPORTER_OTLP_PROTOCOL: str = "http/protobuf"
+
+   OTEL_EXPORTER_OTLP_HEADERS: str | None = None
+
+   REDIS_URL: str = "redis://localhost:6379/0"
+
+
    model_config = SettingsConfigDict(env_file=".env")
 
 settings = Settings()

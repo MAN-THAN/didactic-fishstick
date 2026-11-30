@@ -39,7 +39,7 @@ def login(credentials, response : Response, db: Session):
     password_matched = match_password(credentials.password, user.password_hash)
     if(not password_matched):
         raise HTTPException(status_code=401, detail='Invalid email or password')
-    
+    user_name = f"{user.first_name} {user.last_name}"
     access_token = create_access_token(user.id)
     refresh_token = create_refresh_token()
     hashed_refresh_token = hash_refresh_token(refresh_token)
@@ -57,27 +57,26 @@ def login(credentials, response : Response, db: Session):
     )
     try :
         db.add(refresh_token_record)
+        response.set_cookie(
+                key=settings.REFRESH_COOKIE_NAME,
+                value=refresh_token,
+                httponly=True,
+                secure=settings.COOKIE_SECURE,
+                samesite="none",
+                max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60,
+                path="/",
+            )
         db.commit()
 
     except:
         db.rollback()
         raise
     
-    response.set_cookie(
-        key=settings.REFRESH_COOKIE_NAME,
-        value=refresh_token,
-        httponly=True,
-        secure=settings.COOKIE_SECURE,
-        samesite="none",
-        max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60,
-        path="/",
-    )
-
     return {
         'msg' : 'Loggedin successfully',
         'access_token' : access_token,
         'token_type' : 'bearer',
-        'user_name' : user.first_name + ' ' + user.last_name
+        'user_name' : user_name
     }
 
 def refresh_token(

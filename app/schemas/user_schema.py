@@ -10,3 +10,9 @@ class User_Response(BaseModel):
     model_config = {
         "from_attributes": True
     }
+
+
+class User_Update(BaseModel):
+    first_name: str | None = None
+    last_name: str | None = None
+    email: str | None = None
