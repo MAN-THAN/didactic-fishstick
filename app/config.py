@@ -37,6 +37,8 @@ class Settings(BaseSettings):
 
    OTEL_EXPORTER_OTLP_HEADERS: str | None = None
 
+   REDIS_URL: str = "redis://localhost:6379/0"
+
 
    model_config = SettingsConfigDict(env_file=".env")
 
